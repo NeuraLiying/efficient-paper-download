@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 426" width="1080" height="426" role="img" aria-labelledby="title desc">
+  <title id="title">One click from an arXiv ID to a searchable filename</title>
+  <desc id="desc">The toolbar button saves 2612.26994v2.pdf as nus-scaling-diffusion-rl-yang-you.pdf in a chosen Papers folder. Chrome's regular download button still uses the browser's default location.</desc>
+  <style>
+    text {font-family: Arial, Helvetica, sans-serif;fill:#193a36}
+    .mono {font-family: Menlo, 'DejaVu Sans Mono', 'Liberation Mono', monospace}
+    .head {font-size:17px;letter-spacing:1.8px;font-weight:700;fill:#526960}
+    .key {font-size:23px;font-weight:700}
+    .label {font-size:21px;font-weight:600}
+    .teal {fill:#09685b}
+    .indigo {fill:#3e4e9e}
+    .rust {fill:#a84e20}
+  </style>
+  <rect x="1" y="1" width="1078" height="424" rx="24" fill="#f4f8f5" stroke="#d3e1da" stroke-width="2"/>
+  <g transform="translate(47 42)" stroke="#526960" stroke-width="2.6" stroke-linejoin="round" fill="none">
+    <path d="M2 0H29L43 14V54H2Z" fill="#fff"/><path d="M29 0V14H43"/>
+    <path d="M11 24H34M11 33H34M11 42H25"/>
+  </g>
+  <text x="111" y="57" class="head">ARXIV PDF</text>
+  <text x="111" y="91" class="mono" font-size="22">2612.26994v2.pdf</text>
+  <g stroke="#709188" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M348 70H400M391 61L400 70L391 79M691 70H743M734 61L743 70L734 79"/>
+  </g>
+  <g transform="translate(439 42)">
+    <rect width="56" height="56" rx="13" fill="#11675e"/>
+    <path d="M13 9H34L43 18V47H13Z" fill="#fff"/>
+    <path d="M34 9V18H43Z" fill="#8bd4b7"/>
+    <path d="M19 20H28M19 27H37" stroke="#11675e" stroke-width="3.5"/>
+    <rect x="19" y="34" width="18" height="6" rx="2" fill="#eb8142"/>
+  </g>
+  <text x="512" y="57" class="head">ONE CLICK</text>
+  <text x="512" y="91" class="key">Toolbar icon</text>
+  <g transform="translate(782 48)" stroke="#11675e" stroke-width="2.8" stroke-linejoin="round">
+    <path d="M0 6Q0 1 5 1H21L28 8H49Q54 8 54 13V39Q54 44 49 44H5Q0 44 0 39Z" fill="#d4ece1"/>
+    <path d="M0 16H54"/>
+  </g>
+  <text x="855" y="57" class="head">SAVE TO</text>
+  <text x="855" y="91" class="key">Papers/</text>
+  <rect x="32" y="135" width="1016" height="196" rx="16" fill="#fff" stroke="#d3e1da"/>
+  <text x="540" y="211" class="mono" font-size="36" font-weight="700" text-anchor="middle"><tspan class="teal">nus</tspan><tspan fill="#70827c">-</tspan><tspan class="indigo">scaling-diffusion-rl</tspan><tspan fill="#70827c">-</tspan><tspan class="rust">yang-you</tspan><tspan fill="#526960">.pdf</tspan></text>
+  <g stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M142 229H203M172 229V253" stroke="#479786"/>
+    <path d="M229 229H657M443 229V253" stroke="#8895d0"/>
+    <path d="M682 229H850M766 229V253" stroke="#d08760"/>
+  </g>
+  <g text-anchor="middle" class="label">
+    <text x="172" y="287" class="teal">First affiliation</text>
+    <text x="443" y="287" class="indigo">Research keywords</text>
+    <text x="766" y="287" class="rust">Last author</text>
+  </g>
+  <g transform="translate(53 365)" fill="none" stroke="#526960" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 0V17M6 11L13 18L20 11M1 19V25H25V19"/>
+  </g>
+  <text x="96" y="385" font-size="21" fill="#425b53">Chrome’s own download button still uses your default download location.</text>
+</svg>

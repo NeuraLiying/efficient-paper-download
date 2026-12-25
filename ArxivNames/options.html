@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arXiv 论文命名 · 设置</title>
+<link rel="icon" href="icons/32.png">
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f4f6f3;color:#203731;font:16px/1.6 system-ui,sans-serif}
+main {max-width:640px;margin:clamp(22px,5vh,54px) auto;padding:0 22px}
+header {display:flex;align-items:center;gap:14px}
+h1 {font-size:26px;letter-spacing:-.6px;margin:0}
+p {color:#53665e;font-size:15px;margin:12px 0 20px}
+section {background:white;border:1px solid #d6e0da;border-radius:18px;padding:24px;box-shadow:0 4px 18px #20373106}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+legend {padding:0;font-weight:650;margin-bottom:10px}
+label {cursor:pointer;display:flex;gap:10px;align-items:center;padding:8px 0}
+input:not([type=text]) {accent-color:#11675e;width:17px;height:17px;margin:0;flex:none}
+label span {color:#62736c;font-size:14px}
+.check {border-top:1px solid #e4ebe6;margin-top:12px;padding-top:18px}
+figure {margin:17px 0 0;padding:17px 18px;background:#eaf5ee;border-radius:12px}
+figcaption {font-size:13px;color:#446b5a}
+output {display:block;color:#11554d;font:600 16px/1.55 ui-monospace,monospace;overflow-wrap:anywhere;margin-top:5px}
+footer {font-size:14px;color:#63726b;margin-top:16px;display:flex;gap:20px;justify-content:space-between;flex-wrap:wrap}
+a {color:#11675e;text-underline-offset:3px}
+[hidden] {display:none!important}
+.place {border-bottom:1px solid #e4ebe6;padding-bottom:18px;margin-bottom:18px}
+button {cursor:pointer;color:#11675e;background:#edf6f0;border:1px solid #cadfd1;border-radius:9px;padding:8px 12px;font:550 14px system-ui,sans-serif}
+button:hover {background:#deefe5}
+button:disabled {cursor:wait;opacity:.6}
+:focus-visible {outline:3px solid #6eae90;outline-offset:2px}
+#forget {background:none;color:#62736c;border-color:transparent}
+#forget:hover {color:#983922}
+#location {font-weight:650;display:flex;align-items:center;justify-content:space-between;padding:0;gap:12px;flex-wrap:nowrap}
+#enabled {appearance:none;width:44px;height:25px;border-radius:20px;background:#84958e;cursor:pointer;position:relative;transition:background .16s}
+#enabled:checked {background:#11675e}
+#enabled::before {content:"";position:absolute;width:19px;height:19px;background:white;left:3px;top:3px;border-radius:50%;transition:transform .16s;box-shadow:0 1px 3px #0003}
+#enabled:checked::before {transform:translateX(19px)}
+#custom {display:flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+#dirName {min-width:0;overflow-wrap:anywhere;margin-right:auto;font-size:15px;display:flex;align-items:center;gap:8px}
+#dirName svg {flex-shrink:0;color:#11675e}
+#hint,#error {margin:8px 0 0;font-size:14px}
+#error {color:#a72c21}
+@media (max-width:530px){label {flex-wrap:wrap}label span {width:100%;padding-left:27px}}
+</style>
+<main>
+  <header><img src="icons/48.png" alt="" width="42" height="42"><h1>arXiv 论文命名</h1></header>
+  <p>在 arXiv 摘要页、正文或 PDF 页面点击插件图标，自动命名并保存论文。</p>
+  <section>
+    <div class="place">
+      <label id="location" for="enabled">使用论文专用文件夹<input type="checkbox" role="switch" id="enabled" aria-describedby="hint" disabled></label>
+      <p id="hint"></p>
+      <div id="custom" hidden>
+        <strong id="dirName">
+          <svg aria-hidden="true" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24"><path d="M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2Z"/><path d="M2 10h20"/></svg>
+          <bdi id="folder"></bdi>
+        </strong>
+        <button id="grant" hidden>重新授权</button>
+        <button id="pick">更换文件夹…</button>
+        <button id="forget" title="只清除本机设置，保留所有文件">忘记文件夹</button>
+      </div>
+      <p id="error" role="alert" hidden></p>
+    </div>
+    <fieldset>
+      <legend>文件名格式</legend>
+      <label><input type="radio" name="style" value="research" checked>第一单位 · 关键词 · 尾作</label>
+      <p style="margin:0 0 6px 27px;font-size:14px">优先用机构简称和研究主题，保留末位作者姓名。无法识别的字段会略过。</p>
+      <label><input type="radio" name="style" value="brief">精简标题<span>优先保留项目名和关键词</span></label>
+      <label><input type="radio" name="style" value="full">完整标题<span>按原顺序保留标题用词，过长时截短</span></label>
+    </fieldset>
+    <label class="check"><input id="includeId" type="checkbox">在末尾附上 arXiv 编号<span>链接含版本号时一起保留</span></label>
+    <figure>
+      <figcaption>保存预览 · Supercharging Visual Generation</figcaption>
+      <output id="preview" aria-live="polite"></output>
+    </figure>
+  </section>
+  <footer><span id="save" role="status">更改会自动保存到本机</span><a href="https://arxiv.org/abs/2612.26994v2" target="_blank" rel="noreferrer">打开示例论文 ↗</a></footer>
+</main>
+<script type="module" src="options.js"></script>
+</html>
