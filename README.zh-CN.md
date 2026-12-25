@@ -1,21 +1,21 @@
-# Efficient Paper Download · arXiv 论文下载与命名
+# arXiv 论文下载与命名
 
-[English](README.md) · [下载 ZIP](https://github.com/NeuraLiying/efficient-paper-download/archive/refs/heads/main.zip) · [打开示例论文](https://arxiv.org/abs/2612.26994v2)
+[英文版](README.md) · [下载 ZIP](https://github.com/NeuraLiying/efficient-paper-download/archive/refs/heads/main.zip) · [打开示例论文](https://arxiv.org/abs/2612.26994v2)
 
-一个 Chrome 插件。点击一次工具栏图标，就能按**第一单位、研究关键词和末位作者**为 arXiv PDF 命名，保存到你选好的论文文件夹。无需账号或 API Key。
+点击 Chrome 工具栏里的插件图标，按**第一单位、研究关键词和末位作者**为 arXiv 论文命名，并保存到指定文件夹。无需注册账号或配置 API 密钥。
 
-![点击插件图标后，2612.26994v2.pdf 会以 nus-scaling-diffusion-rl-yang-you.pdf 的名称存到 Papers 文件夹，Chrome 常规下载位置保持不变。](docs/workflow.svg)
+![点击插件图标后，2612.26994v2.pdf 会以 nus-scaling-diffusion-rl-yang-you.pdf 的名称存到 Papers 文件夹，Chrome 常规下载位置保持不变。](docs/workflow.zh-CN.svg)
 
-如果你只记得“那篇 NUS 的 Diffusion RL 论文，尾作是 Yang You”，在文件夹里搜 `nus`、`diffusion-rl` 或 `yang-you` 都能找到它。
+如果你只记得“那篇新加坡国立大学的扩散模型强化学习论文，尾作是 Yang You”，在文件夹里搜 `nus`、`diffusion-rl` 或 `yang-you` 都能找到它。
 
 ## 安装和试用
 
 1. [下载仓库 ZIP](https://github.com/NeuraLiying/efficient-paper-download/archive/refs/heads/main.zip)，解压到准备长期保留的位置。
 2. 在电脑端 Chrome 地址栏输入 `chrome://extensions`，开启「开发者模式」。
 3. 点击「加载已解压的扩展程序」，选中仓库里直接包含 `manifest.json` 的 **[ArxivNames](ArxivNames/)** 文件夹。无需编译。
-4. 在扩展程序菜单里固定「arXiv 论文命名」。打开 arXiv 的[摘要页](https://arxiv.org/abs/2612.26994v2)、[HTML 正文](https://arxiv.org/html/2612.26994v2)或 [PDF](https://arxiv.org/pdf/2612.26994v2)，点击绿色图标下载。
+4. 在扩展程序菜单里固定「arXiv 论文命名」。打开 arXiv 的[摘要页](https://arxiv.org/abs/2612.26994v2)、[HTML 正文](https://arxiv.org/html/2612.26994v2)或 [PDF](https://arxiv.org/pdf/2612.26994v2)，点击绿色图标下载。首次使用时，论文会保存到 Chrome 默认下载目录。
 
-## 论文单独存放
+## 单独存放论文
 
 右键插件图标，打开「选项」，开启「使用论文专用文件夹」。选择已有的论文文件夹并允许读写，文件夹可以位于默认下载目录之外。
 
@@ -39,7 +39,7 @@
 - **第一单位 · 关键词 · 尾作**（默认）尝试识别排在首位的机构，从标题和摘要提取简短主题，最后保留 arXiv 署名列表里末位作者的姓名。
 - **精简标题**优先保留项目名和关键词。
 - **完整标题**按原顺序保留标题用词，过长时截短。
-- 可为任意模式勾选**在末尾附上 arXiv 编号**。原链接含版本号时一并保留，方便查找原文。
+- 三种模式都可以勾选**在末尾附上 arXiv 编号**。原链接含版本号时一并保留，例如 `nus-scaling-diffusion-rl-yang-you-2612.26994v2.pdf`。
 
 当前规则更适合英文机器学习论文。特殊排版、陌生机构和团体署名可能导致遗漏或误判。尾作只按署名顺序确定，不推断通讯作者或导师。无法获取标题时会保留论文编号或浏览器提供的文件名。
 
